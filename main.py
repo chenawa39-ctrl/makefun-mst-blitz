@@ -66,7 +66,14 @@ def solve_file(path):
     return total if taken == need else -1
 
 
-def main(input_dir="/input", output_dir="/output"):
+def main(input_dir=None, output_dir=None):
+    # Under the process driver the mounts are stand-ins named by these
+    # variables; in the docker sandbox they are unset and /input, /output
+    # are the real mounts (same fallback the house null entry uses).
+    if input_dir is None:
+        input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    if output_dir is None:
+        output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(input_dir)
     name = names[0]
     ans = solve_file(os.path.join(input_dir, name))
