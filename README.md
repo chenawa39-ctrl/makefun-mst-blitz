@@ -18,16 +18,16 @@ Entry for the [make.fun competition "Minimum Spanning Tree Blitz: Fastest Solver
 
 Exact Python ints throughout — no floats, no 64-bit truncation.
 
-## Measured speed (local, CPU time, min of 9 interleaved runs)
+## Measured speed (local, Python 3.13.18, CPU time, min of 9 interleaved runs)
 
 | case | naive Kruskal baseline | this solver | speedup |
 |---|---|---|---|
-| practice test (17,600 v / 50,600 e) | 105–115 ms | 86 ms | ~1.3× |
-| dense (390 v / 77,865 e) | 110–128 ms | 78 ms | ~1.4–1.6× |
-| many repeated weights (27,720 v / 87,120 e, w ∈ {1,2,3}) | 112–142 ms | 78 ms | ~1.4–1.8× |
-| random (50,000 v / 100,000 e) | 239–249 ms | 199 ms | ~1.2× |
-| long chain (49,800 v) | 135 ms | 112 ms | ~1.2× |
-| star (39,600 v) | 121 ms | 96 ms | ~1.3× |
+| practice test (17,600 v / 50,600 e) | 102.6 ms | 85.8 ms | ~1.20× |
+| dense (390 v / 77,865 e) | 110.0 ms | 95.5 ms | ~1.15× |
+| many repeated weights (27,720 v / 87,120 e, w ∈ {1,2,3}) | 133.5 ms | 81.1 ms | ~1.65× |
+| random (50,000 v / 100,000 e) | 244.8 ms | 208.9 ms | ~1.17× |
+| long chain (49,800 v) | 131.1 ms | 117.1 ms | ~1.12× |
+| star (39,600 v) | 113.2 ms | 99.1 ms | ~1.14× |
 
 Correctness: 300 randomized small graphs (loops, repeated edges, weights 0 / 2^53 / 2^62 − 1, disconnected cases) checked against an independent heap-Prim implementation and the naive Kruskal baseline — 0 mismatches; all 7 public examples pass.
 
